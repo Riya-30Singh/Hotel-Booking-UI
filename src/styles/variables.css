@@ -1,0 +1,13 @@
+:root {
+  --espresso: #5B4A3E;
+  --shadow: #8A8077;
+  --oat: #CBBFAF;
+  --ivory: #E8DED4;
+  --veil: #F6F2EB;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --radius: 10px;
+  --shadow-soft: 0 10px 30px rgba(91, 74, 62, 0.12);
+  --space-1: 8px; --space-2: 16px; --space-3: 24px;
+  --space-4: 40px; --space-5: 64px; --space-6: 96px;
+}
