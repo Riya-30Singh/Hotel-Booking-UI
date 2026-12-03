@@ -1,73 +1,140 @@
-.page { background: var(--veil); color: var(--espresso); font-family: var(--font-body); }
-.page h1, .page h2, .page h3 { font-family: var(--font-heading); font-weight: 600; line-height: 1.1; margin: 0; }
-.page h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: var(--space-3); }
-.page p { line-height: 1.7; color: var(--shadow); max-width: 62ch; margin: 0 0 var(--space-2); }
-.wrap { max-width: 1120px; margin: 0 auto; padding: var(--space-6) var(--space-3); }
+import "../styles/variables.css";
+import { useState } from "react";
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from "lucide-react";
+import { hotel, subjects } from "../data/mockSiteInfo";
+import { submitContactMessage } from "../services/contactService";
+import styles from "./Contact.module.css";
 
-.hero {
-  min-height: 70vh; display: flex; align-items: flex-end;
-  background: linear-gradient(180deg, rgba(40,30,24,.45), rgba(40,30,24,.78)),
-              url("/images/about-hero.jpg") center / cover no-repeat, var(--espresso);
+const empty = { name: "", email: "", subject: "", message: "" };
+
+function validate(v) {
+  const e = {};
+  if (v.name.trim().length < 2) e.name = "Enter your full name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) e.email = "Enter a valid email, like name@example.com.";
+  if (!v.subject) e.subject = "Choose what your message is about.";
+  if (v.message.trim().length < 10) e.message = "Write at least 10 characters so we can help.";
+  return e;
 }
-.heroInner { max-width: 1120px; width: 100%; margin: 0 auto; padding: 140px var(--space-3) var(--space-5); color: var(--veil); }
-.hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); max-width: 14ch; margin-bottom: var(--space-2); color: var(--veil); }
-.hero p { color: var(--ivory); font-size: 1.1rem; margin-bottom: var(--space-3); }
 
-.primaryBtn, .ghostBtn {
-  display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 28px;
-  border-radius: var(--radius); font-weight: 500; text-decoration: none; transition: background .2s;
+export default function Contact() {
+  const [values, setValues] = useState(empty);
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
+  const [reference, setReference] = useState("");
+
+  const onChange = (e) => {
+    const { name, value } = e.target;
+    setValues((p) => ({ ...p, [name]: value }));
+    if (errors[name]) setErrors((p) => ({ ...p, [name]: undefined }));
+  };
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    const found = validate(values);
+    setErrors(found);
+    if (Object.keys(found).length) return;
+    setStatus("sending");
+    try {
+      const res = await submitContactMessage(values);
+      setReference(res.reference);
+      setStatus("sent");
+    } catch {
+      setStatus("failed");
+    }
+  };
+
+  const reset = () => { setValues(empty); setErrors({}); setStatus("idle"); };
+
+  const details = [
+    { Icon: MapPin, label: "Visit us", text: hotel.address },
+    { Icon: Phone, label: "Call us", text: hotel.phone, href: "tel:" + hotel.phone.replace(/\s/g, "") },
+    { Icon: Mail, label: "Email us", text: hotel.email, href: "mailto:" + hotel.email },
+    { Icon: Clock, label: "Hours", text: hotel.hours },
+  ];
+
+  const field = (name, label, props = {}) => {
+    const common = {
+      id: name, name, value: values[name], onChange,
+      "aria-invalid": !!errors[name],
+      "aria-describedby": errors[name] ? name + "-err" : undefined,
+    };
+    return (
+      <div className={styles.field}>
+        <label htmlFor={name}>{label}</label>
+        {props.as === "textarea" ? (
+          <textarea {...common} rows={5} />
+        ) : props.as === "select" ? (
+          <select {...common}>
+            <option value="">Select a subject</option>
+            {subjects.map((s) => <option key={s}>{s}</option>)}
+          </select>
+        ) : (
+          <input {...common} type={props.type || "text"} autoComplete={props.autoComplete} />
+        )}
+        {errors[name] && <p id={name + "-err"} className={styles.error} role="alert">{errors[name]}</p>}
+      </div>
+    );
+  };
+
+  return (
+    <main className={styles.page}>
+      <section className={styles.hero}>
+        <div className={styles.heroInner}>
+          <h1>We'd love to hear from you</h1>
+          <p>Planning a stay, changing a booking or just curious? Write to us and a real person will reply.</p>
+        </div>
+      </section>
+
+      <section className={styles.wrap}>
+        <div className={styles.layout}>
+          <aside className={styles.info}>
+            <h2>Get in touch</h2>
+            <ul>
+              {details.map(({ Icon, label, text, href }) => (
+                <li key={label}>
+                  <span className={styles.iconBox}><Icon size={20} aria-hidden="true" /></span>
+                  <div>
+                    <strong>{label}</strong>
+                    {href ? <a href={href}>{text}</a> : <span>{text}</span>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className={styles.map} role="img" aria-label="Map placeholder for the hotel location">
+              <MapPin size={28} aria-hidden="true" />
+              <span>Map placeholder</span>
+            </div>
+          </aside>
+
+          <div className={styles.formCard}>
+            {status === "sent" ? (
+              <div className={styles.success} role="status">
+                <CheckCircle2 size={48} aria-hidden="true" />
+                <h2>Message sent</h2>
+                <p>Thank you, {values.name.split(" ")[0]}. We'll reply to {values.email} within one working day.</p>
+                <p className={styles.ref}>Reference: {reference}</p>
+                <p className={styles.demo}>Demo only: no message was actually sent.</p>
+                <button type="button" className={styles.btn} onClick={reset}>Send another message</button>
+              </div>
+            ) : (
+              <form onSubmit={onSubmit} noValidate>
+                <h2>Send a message</h2>
+                <div className={styles.row}>
+                  {field("name", "Full name", { autoComplete: "name" })}
+                  {field("email", "Email", { type: "email", autoComplete: "email" })}
+                </div>
+                {field("subject", "Subject", { as: "select" })}
+                {field("message", "Message", { as: "textarea" })}
+                {status === "failed" && <p className={styles.error} role="alert">Something went wrong. Please try again.</p>}
+                <button type="submit" className={styles.btn} disabled={status === "sending"}>
+                  <Send size={18} aria-hidden="true" />
+                  {status === "sending" ? "Sending..." : "Send message"}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }
-.primaryBtn { background: var(--espresso); color: var(--veil); border: 1px solid var(--espresso); }
-.hero .primaryBtn { background: var(--veil); color: var(--espresso); border-color: var(--veil); }
-.primaryBtn:hover { background: var(--shadow); border-color: var(--shadow); color: var(--veil); }
-.ghostBtn { border: 1px solid var(--espresso); color: var(--espresso); }
-.ghostBtn:hover { background: var(--oat); }
-.primaryBtn:focus-visible, .ghostBtn:focus-visible { outline: 3px solid var(--oat); outline-offset: 3px; }
-
-.story { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: center; }
-.photoStack { position: relative; aspect-ratio: 4 / 5; }
-.photoA, .photoB { position: absolute; border-radius: var(--radius); box-shadow: var(--shadow-soft); background-size: cover; background-position: center; }
-.photoA { inset: 0 18% 14% 0; background-color: var(--oat); background-image: url("/images/about-lobby.jpg"); }
-.photoB { inset: 40% 0 0 34%; background-color: var(--ivory); background-image: url("/images/about-room.jpg"); border: 6px solid var(--veil); }
-.stats { display: flex; gap: var(--space-4); margin: var(--space-4) 0 0; padding-top: var(--space-3); border-top: 1px solid var(--oat); }
-.stats dt { font-family: var(--font-heading); font-size: 2.6rem; font-weight: 600; line-height: 1; }
-.stats dd { margin: 6px 0 0; font-size: .9rem; color: var(--shadow); }
-
-.valuesBand { background: var(--ivory); }
-.valuesGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-top: var(--space-4); }
-.valueCard { background: var(--veil); border-radius: var(--radius); padding: var(--space-3); }
-.valueCard h3 { font-size: 1.5rem; margin: var(--space-2) 0 var(--space-1); }
-.valueCard p { margin: 0; font-size: .95rem; }
-.iconBox { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); background: var(--espresso); color: var(--veil); }
-
-.promise { text-align: center; }
-.promise blockquote { margin: 0 auto; max-width: 780px; }
-.promise blockquote p { font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.25; color: var(--espresso); max-width: none; }
-.promise footer { color: var(--shadow); font-size: .95rem; }
-
-.teamSection { padding-top: 0; }
-.team { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
-.team li { display: flex; flex-direction: column; gap: 4px; padding: var(--space-3); background: var(--ivory); border-radius: var(--radius); }
-.team li span:last-child { color: var(--shadow); font-size: .95rem; }
-.avatar { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--oat); font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem; margin-bottom: var(--space-1); }
-
-.cta { background: var(--espresso); text-align: center; padding: var(--space-6) var(--space-3); }
-.cta h2 { color: var(--veil); }
-.cta p { color: var(--oat); margin: 0 auto var(--space-3); }
-.ctaBtns { display: flex; gap: var(--space-2); justify-content: center; flex-wrap: wrap; }
-.cta .primaryBtn { background: var(--veil); color: var(--espresso); border-color: var(--veil); }
-.cta .primaryBtn:hover { background: var(--oat); border-color: var(--oat); color: var(--espresso); }
-.cta .ghostBtn { color: var(--veil); border-color: var(--oat); }
-.cta .ghostBtn:hover { background: rgba(246,242,235,.12); }
-
-@media (max-width: 960px) {
-  .valuesGrid { grid-template-columns: repeat(2, 1fr); }
-  .story { grid-template-columns: 1fr; }
-  .photoStack { max-width: 460px; }
-}
-@media (max-width: 600px) {
-  .wrap { padding: var(--space-5) var(--space-2); }
-  .valuesGrid, .team { grid-template-columns: 1fr; }
-  .stats { gap: var(--space-3); }
-}
-@media (prefers-reduced-motion: reduce) { .primaryBtn, .ghostBtn { transition: none; } }
