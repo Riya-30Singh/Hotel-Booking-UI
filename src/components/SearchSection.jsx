@@ -3,16 +3,18 @@ import { useState } from 'react'
 import './SearchSection.css'
 
 function SearchSection({ onSearch }) {
+  const today = new Date().toLocaleDateString('en-CA')
+
   const [destination, setDestination] = useState('')
   const [checkIn, setCheckIn] = useState('')
   const [checkOut, setCheckOut] = useState('')
-  const [guests, setGuests] = useState('2')
+  const [guests, setGuests] = useState('1')
 
   const handleSearch = (e) => {
     e.preventDefault()
 
     if (!destination || !checkIn || !checkOut) {
-      alert('Please fill in destination and travel dates.')
+      alert('Please fill in all search details.')
       return
     }
 
@@ -21,28 +23,35 @@ function SearchSection({ onSearch }) {
       return
     }
 
-    onSearch?.({
+    const searchDetails = {
       destination,
       checkIn,
       checkOut,
-      guests: Number(guests),
-    })
+      guests: Number(guests)
+    }
+
+    if (onSearch) {
+      onSearch(searchDetails)
+    }
   }
 
   return (
     <section className="search-section">
       <div className="search-heading">
-        <p className="search-eyebrow">FIND YOUR PERFECT STAY</p>
+        <p className="search-label">FIND YOUR PERFECT STAY</p>
         <h1>Where would you like to stay?</h1>
-        <p>Discover comfortable stays for your next journey.</p>
+        <p>
+          Discover comfortable stays and make your next trip special.
+        </p>
       </div>
 
       <form className="search-form" onSubmit={handleSearch}>
-        <div className="search-field destination-field">
+
+        <div className="search-field">
           <label htmlFor="destination">Destination</label>
           <input
-            id="destination"
             type="text"
+            id="destination"
             placeholder="Enter city or hotel name"
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
@@ -50,28 +59,28 @@ function SearchSection({ onSearch }) {
         </div>
 
         <div className="search-field">
-          <label htmlFor="checkin">Check-in</label>
+          <label htmlFor="checkIn">Check-in</label>
           <input
-            id="checkin"
             type="date"
+            id="checkIn"
+            min={today}
             value={checkIn}
-            min={new Date().toISOString().split('T')[0]}
             onChange={(e) => setCheckIn(e.target.value)}
           />
         </div>
 
         <div className="search-field">
-          <label htmlFor="checkout">Check-out</label>
+          <label htmlFor="checkOut">Check-out</label>
           <input
-            id="checkout"
             type="date"
+            id="checkOut"
+            min={checkIn || today}
             value={checkOut}
-            min={checkIn || new Date().toISOString().split('T')[0]}
             onChange={(e) => setCheckOut(e.target.value)}
           />
         </div>
 
-        <div className="search-field guests-field">
+        <div className="search-field">
           <label htmlFor="guests">Guests</label>
           <select
             id="guests"
@@ -90,6 +99,7 @@ function SearchSection({ onSearch }) {
         <button type="submit" className="search-button">
           Search Hotels
         </button>
+
       </form>
     </section>
   )
