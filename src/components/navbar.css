@@ -1,0 +1,446 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ==============================
+   MAIN NAVBAR
+============================== */
+
+.site-header {
+  width: 100%;
+  height: 105px;
+  position: relative;
+  z-index: 1000;
+  background: #F7F1E8;
+  border-bottom: 1px solid rgba(62, 44, 35, 0.12);
+  box-shadow: 0 3px 15px rgba(62, 44, 35, 0.06);
+}
+
+.nav-shell {
+  width: min(1440px, 100%);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 6%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+/* ==============================
+   LEFT MENU BUTTON
+============================== */
+
+.nav-left {
+  justify-self: start;
+}
+
+.menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  background: transparent;
+  color: #3E2C23;
+  border: none;
+  border-radius: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.menu-trigger:hover {
+  color: #8B5E3C;
+  opacity: 1;
+}
+
+.menu-lines {
+  width: 23px;
+  display: grid;
+  gap: 6px;
+}
+
+.menu-lines i {
+  display: block;
+  width: 23px;
+  height: 1.5px;
+  background: #3E2C23;
+  transition: width 0.3s ease;
+}
+
+.menu-lines i:last-child {
+  width: 15px;
+}
+
+.menu-trigger:hover .menu-lines i:last-child {
+  width: 23px;
+}
+
+/* ==============================
+   CENTER GRIHA BRAND
+============================== */
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  color: #3E2C23;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 68px;
+  height: 78px;
+  min-width: 68px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 7px;
+  line-height: 1;
+  color: #3E2C23;
+}
+
+.brand-tagline {
+  display: block;
+  margin-top: 6px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.3;
+  color: #80634E;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* ==============================
+   RIGHT SEARCH BUTTON
+============================== */
+
+.nav-right {
+  justify-self: end;
+}
+
+.nav-cta {
+  min-height: 45px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #3E2C23;
+  border: 1px solid #3E2C23;
+  border-radius: 0;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  transition: all 0.3s ease;
+}
+
+.nav-cta:hover {
+  background: transparent;
+  color: #3E2C23;
+  opacity: 1;
+}
+
+.cta-search-icon {
+  font-size: 23px;
+  line-height: 1;
+}
+
+/* ==============================
+   MENU BACKDROP
+============================== */
+
+.menu-backdrop {
+  position: fixed;
+  inset: 105px 0 0;
+  width: 100%;
+  height: calc(100vh - 105px);
+  background: rgba(30, 23, 18, 0.28);
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  z-index: 1;
+  cursor: default;
+}
+
+/* ==============================
+   DROPDOWN MENU
+============================== */
+
+.menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 6%;
+  z-index: 2;
+  width: min(370px, 88vw);
+  padding: 28px 30px 23px;
+  background: #FFFAF2;
+  border-top: 3px solid #8B5E3C;
+  box-shadow: 0 20px 45px rgba(42, 29, 21, 0.17);
+  animation: menuFade 0.25s ease;
+}
+
+@keyframes menuFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dropdown heading */
+
+.menu-panel-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #E8DCCB;
+}
+
+.menu-panel-heading span {
+  color: #8B5E3C;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.menu-panel-heading small {
+  color: #927D6B;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+}
+
+/* Dropdown links */
+
+.menu-link {
+  min-height: 55px;
+  display: grid;
+  grid-template-columns: 35px 1fr auto;
+  align-items: center;
+  border-bottom: 1px solid #EEE5DA;
+  color: #3E2C23;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.menu-link:hover {
+  padding-left: 8px;
+  color: #8B5E3C;
+}
+
+.menu-index {
+  color: #A99583;
+  font-size: 10px;
+}
+
+.menu-arrow {
+  font-size: 16px;
+}
+
+/* Dropdown footer */
+
+.menu-panel-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 20px;
+}
+
+.menu-panel-bottom a {
+  color: #3E2C23;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.menu-panel-bottom small {
+  color: #927D6B;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+  .site-header {
+    height: 90px;
+  }
+
+  .nav-shell {
+    padding: 0 4%;
+  }
+
+  .brand-mark {
+    width: 55px;
+    height: 65px;
+    min-width: 55px;
+  }
+
+  .brand-name {
+    font-size: 32px;
+    letter-spacing: 5px;
+  }
+
+  .brand-tagline {
+    font-size: 6px;
+    letter-spacing: 1.2px;
+  }
+
+  .menu-trigger {
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .nav-cta {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 9px;
+  }
+
+  .menu-backdrop {
+    top: 90px;
+    height: calc(100vh - 90px);
+  }
+
+  .menu-panel {
+    left: 4%;
+  }
+}
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media (max-width: 480px) {
+
+  .site-header {
+    height: 78px;
+  }
+
+  .nav-shell {
+    padding: 0 3%;
+  }
+
+  .menu-trigger {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .menu-lines {
+    width: 20px;
+    gap: 5px;
+  }
+
+  .menu-lines i {
+    width: 20px;
+  }
+
+  .menu-lines i:last-child {
+    width: 13px;
+  }
+
+  .brand {
+    gap: 5px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 50px;
+    min-width: 42px;
+  }
+
+  .brand-name {
+    font-size: 25px;
+    letter-spacing: 3px;
+  }
+
+  .brand-tagline {
+    font-size: 5px;
+    letter-spacing: 0.8px;
+    margin-top: 5px;
+  }
+
+  .nav-cta {
+    width: 40px;
+    min-height: 38px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .cta-search-icon {
+    font-size: 22px;
+  }
+
+  .menu-backdrop {
+    top: 78px;
+    height: calc(100vh - 78px);
+  }
+
+  .menu-panel {
+    left: 3%;
+    width: min(320px, 92vw);
+    padding: 22px;
+  }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 370px) {
+
+  .brand-mark {
+    width: 34px;
+    height: 43px;
+    min-width: 34px;
+  }
+
+  .brand-name {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .brand-tagline {
+    font-size: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-shell {
+    padding: 0 2%;
+  }
+}
