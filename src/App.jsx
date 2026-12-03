@@ -1,122 +1,212 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [isLogin, setIsLogin] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
+  const [remember, setRemember] = useState(false);
+  const [message, setMessage] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setMessage(
+      isLogin
+        ? "Login form validated successfully!"
+        : "Registration form validated successfully!"
+    );
+  }
+
+  function changeTab(login) {
+    setIsLogin(login);
+    setMessage("");
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="page">
+      <section className="auth-layout">
+        <div className="visual-panel">
+          <div className="brand">
+            <span className="brand-mark">G</span>
+            <div>
+              <h1>Griha</h1>
+              <span className="brand-subtitle">STAY EASE</span>
+            </div>
+          </div>
+
+          <div className="hero-copy">
+            <span className="eyebrow">FIND YOUR PLACE</span>
+            <h2>
+              Find your
+              <br />
+              perfect <span>home.</span>
+            </h2>
+            <p>
+              Beautiful spaces. Memorable stays.
+              Discover a place that feels like yours.
+            </p>
+            <div className="hero-tag">
+              <span>✦</span> Rent · Stay · Live Better
+            </div>
+          </div>
+
+          <div className="visual-footer">
+            <div>
+              <span className="feature-icon">✓</span>
+              <span>Safe & Secure</span>
+            </div>
+            <div>
+              <span className="feature-icon">↗</span>
+              <span>Easy Access</span>
+            </div>
+            <div>
+              <span className="feature-icon">♡</span>
+              <span>Made for You</span>
+            </div>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+
+        <div className="form-panel">
+          <div className="mobile-brand">
+            <span className="brand-mark">G</span>
+            <span>Griha</span>
+          </div>
+
+          <div className="form-heading">
+            <span className="eyebrow">
+              {isLogin ? "WELCOME BACK" : "YOUR JOURNEY STARTS HERE"}
+            </span>
+            <h2>{isLogin ? "Welcome back!" : "Create account"}</h2>
+            <p>
+              {isLogin
+                ? "Sign in to continue your journey."
+                : "Join Griha and find your perfect stay."}
+            </p>
+          </div>
+
+          <div className="tabs">
+            <button
+              type="button"
+              className={isLogin ? "tab active" : "tab"}
+              onClick={() => changeTab(true)}
+            >
+              Login
+            </button>
+            <button
+              type="button"
+              className={!isLogin ? "tab active" : "tab"}
+              onClick={() => changeTab(false)}
+            >
+              Register
+            </button>
+          </div>
+
+          <form onSubmit={handleSubmit}>
+            {!isLogin && (
+              <div className="field">
+                <label htmlFor="fullname">Full name</label>
+                <input
+                  id="fullname"
+                  type="text"
+                  placeholder="Enter your full name"
+                  autoComplete="name"
+                  required
+                />
+              </div>
+            )}
+
+            <div className="field">
+              <label htmlFor="email">Email address</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                autoComplete="email"
+                required
+              />
+            </div>
+
+            <div className="field">
+              <label htmlFor="password">Password</label>
+              <div className="password-wrap">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  autoComplete={
+                    isLogin ? "current-password" : "new-password"
+                  }
+                  minLength={6}
+                  required
+                />
+                <button
+                  className="show-password"
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </div>
+            </div>
+
+            {isLogin && (
+              <div className="form-options">
+                <label className="remember-label">
+                  <input
+                    type="checkbox"
+                    checked={remember}
+                    onChange={(e) => setRemember(e.target.checked)}
+                  />
+                  <span>Remember me</span>
+                </label>
+                <button
+                  type="button"
+                  className="forgot-link"
+                  onClick={() =>
+                    setMessage("Password reset requires a backend service.")
+                  }
+                >
+                  Forgot password?
+                </button>
+              </div>
+            )}
+
+            <button type="submit" className="submit-button">
+              {isLogin ? "Sign In" : "Create Account"}
+              <span> →</span>
+            </button>
+
+            {message && (
+              <p className="feedback" role="status">
+                {message}
+              </p>
+            )}
+          </form>
+
+          <div className="divider">
+            <span />
+            <p>YOUR SPACE, YOUR STORY</p>
+            <span />
+          </div>
+
+          <p className="switch-copy">
+            {isLogin
+              ? "New to Griha?"
+              : "Already have an account?"}
+            <button
+              type="button"
+              onClick={() => changeTab(!isLogin)}
+            >
+              {isLogin ? " Create account" : " Sign in"}
+            </button>
+          </p>
+
+          <p className="legal">
+            By continuing, you agree to our{" "}
+            <span>Terms of Service</span> and <span>Privacy Policy</span>.
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
       </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    </main>
+  );
 }
-
-export default App
