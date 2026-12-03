@@ -1,0 +1,199 @@
+.bp-container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.bp-title {
+  text-align: center;
+  color: #183b56;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.bp-subtitle {
+  text-align: center;
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.bp-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.bp-card {
+  background: #ffffff;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.bp-card h2 {
+  color: #183b56;
+  font-size: 21px;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.bp-card h3 {
+  color: #245b78;
+  margin-bottom: 10px;
+}
+
+.bp-card p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.bp-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.bp-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.bp-field label {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.bp-field input,
+.bp-field select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bp-field input:focus,
+.bp-field select:focus {
+  border-color: #287ca5;
+}
+
+.bp-book-button {
+  width: 100%;
+  padding: 15px;
+  background: #183b56;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.bp-book-button:hover {
+  background: #245b78;
+}
+
+.bp-right {
+  position: sticky;
+  top: 20px;
+}
+
+.bp-summary {
+  border-top: 5px solid #287ca5;
+}
+
+.bp-hotel-info {
+  background: #f3f7fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.bp-hotel-info h3 {
+  margin: 0 0 5px;
+}
+
+.bp-hotel-info p {
+  margin: 0;
+}
+
+.bp-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 17px 0;
+  font-size: 14px;
+}
+
+.bp-summary-row span {
+  color: #666;
+}
+
+.bp-summary-row strong {
+  text-align: right;
+  color: #333;
+}
+
+.bp-summary hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 20px 0;
+}
+
+.bp-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 19px;
+  color: #183b56;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.bp-total strong {
+  text-align: right;
+}
+
+.bp-note {
+  font-size: 12px;
+  margin-top: 20px;
+  color: #888;
+}
+
+.bp-message {
+  padding: 12px;
+  background: #e8f5e9;
+  color: #23733b;
+  border-radius: 7px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .bp-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .bp-right {
+    position: static;
+  }
+
+  .bp-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bp-title {
+    font-size: 26px;
+  }
+}
