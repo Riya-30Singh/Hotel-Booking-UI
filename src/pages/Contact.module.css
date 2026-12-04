@@ -1,0 +1,68 @@
+﻿.page { background: var(--veil); color: var(--espresso); font-family: var(--font-body); }
+.page h1, .page h2 { font-family: var(--font-heading); font-weight: 600; line-height: 1.1; margin: 0; }
+.page h2 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-bottom: var(--space-3); }
+
+.hero {
+  min-height: 46vh; display: flex; align-items: flex-end;
+  background: linear-gradient(180deg, rgba(40,30,24,.45), rgba(40,30,24,.78)),
+              url("/images/contact-hero.jpg") center / cover no-repeat, var(--espresso);
+}
+.heroInner { max-width: 1120px; width: 100%; margin: 0 auto; padding: 130px var(--space-3) var(--space-5); color: var(--veil); }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); margin-bottom: var(--space-2); color: var(--veil); }
+.hero p { color: var(--ivory); font-size: 1.1rem; max-width: 52ch; line-height: 1.7; margin: 0; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-3) var(--space-6); }
+.layout { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-4); align-items: start; margin-top: -48px; position: relative; }
+.info, .formCard { border-radius: var(--radius); padding: var(--space-4); box-shadow: var(--shadow-soft); }
+.info { background: var(--ivory); }
+.formCard { background: var(--veil); border: 1px solid var(--oat); }
+
+.info ul { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; gap: var(--space-3); }
+.info li { display: flex; gap: var(--space-2); align-items: flex-start; }
+.info li div { display: flex; flex-direction: column; gap: 2px; line-height: 1.5; }
+.info li span:not(.iconBox), .info a { color: var(--shadow); font-size: .95rem; text-decoration: none; }
+.info a:hover { color: var(--espresso); text-decoration: underline; }
+.info a:focus-visible { outline: 3px solid var(--shadow); outline-offset: 2px; border-radius: 4px; }
+.iconBox { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--radius); background: var(--espresso); color: var(--veil); }
+.map {
+  height: 170px; border-radius: var(--radius); display: grid; place-content: center; justify-items: center; gap: 6px;
+  color: var(--espresso); font-size: .9rem;
+  background: repeating-linear-gradient(45deg, var(--oat), var(--oat) 12px, var(--ivory) 12px, var(--ivory) 24px);
+}
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--space-2); }
+.field label { font-weight: 500; font-size: .95rem; }
+.field input, .field select, .field textarea {
+  font: inherit; color: var(--espresso); background: #fff; border: 1px solid var(--oat);
+  border-radius: var(--radius); padding: 12px 14px; min-height: 48px; width: 100%; box-sizing: border-box;
+}
+.field textarea { resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--oat); border-color: var(--espresso); }
+.field [aria-invalid="true"] { border-color: var(--espresso); border-width: 2px; }
+.error { color: var(--espresso); font-size: .88rem; margin: 0; font-weight: 500; }
+.error::before { content: "! "; font-weight: 700; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 28px;
+  background: var(--espresso); color: var(--veil); border: 0; border-radius: var(--radius);
+  font: inherit; font-weight: 500; cursor: pointer; transition: background .2s;
+}
+.btn:hover:not(:disabled) { background: var(--shadow); }
+.btn:disabled { opacity: .7; cursor: wait; }
+.btn:focus-visible { outline: 3px solid var(--oat); outline-offset: 3px; }
+
+.success { text-align: center; padding: var(--space-4) var(--space-2); display: grid; justify-items: center; gap: var(--space-1); }
+.success h2 { margin-bottom: 0; }
+.success p { color: var(--shadow); line-height: 1.6; margin: 0; max-width: 40ch; }
+.success .ref { font-weight: 600; color: var(--espresso); }
+.success .demo { font-size: .85rem; }
+.success .btn { margin-top: var(--space-2); }
+
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .wrap { padding: 0 var(--space-2) var(--space-5); }
+  .row { grid-template-columns: 1fr; }
+  .info, .formCard { padding: var(--space-3); }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }

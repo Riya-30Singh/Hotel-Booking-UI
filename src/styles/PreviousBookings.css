@@ -1,0 +1,208 @@
+
+.previous-booking-page {
+  min-height: 100vh;
+  padding: 45px 7%;
+  background: #F7F1E8;
+  color: #3E2C23;
+}
+
+.previous-booking-container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.previous-back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #6B4226;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.previous-booking-header {
+  margin-bottom: 30px;
+}
+
+.previous-booking-header span {
+  color: #8B5E3C;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.previous-booking-header h1 {
+  margin: 10px 0;
+  font-size: 34px;
+}
+
+.previous-booking-header p {
+  color: #806e60;
+}
+
+.previous-booking-card {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  overflow: hidden;
+  margin-bottom: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(62, 44, 35, 0.08);
+}
+
+.previous-hotel-image {
+  min-height: 230px;
+}
+
+.previous-hotel-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  object-fit: cover;
+}
+
+.previous-hotel-info {
+  padding: 30px;
+  align-self: center;
+}
+
+.previous-confirmed {
+  display: inline-block;
+  padding: 7px 13px;
+  margin-bottom: 12px;
+  color: #39734b;
+  background: #e8f4e9;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.previous-hotel-info h2 {
+  margin: 5px 0;
+  font-size: 25px;
+}
+
+.previous-hotel-info p {
+  color: #806e60;
+}
+
+.previous-booking-id {
+  margin-top: 18px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.previous-details-section,
+.previous-price-section {
+  padding: 25px;
+  margin-bottom: 22px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(62, 44, 35, 0.06);
+}
+
+.previous-details-section h2,
+.previous-price-section h2 {
+  margin: 0 0 22px;
+  font-size: 20px;
+}
+
+.previous-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.previous-details-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.previous-details-grid span,
+.previous-price-row span {
+  color: #806e60;
+  font-size: 13px;
+}
+
+.previous-details-grid strong {
+  overflow-wrap: anywhere;
+}
+
+.previous-price-row,
+.previous-price-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 0;
+}
+
+.previous-price-total {
+  margin-top: 10px;
+  padding-top: 20px;
+  border-top: 1px solid #eee4da;
+  font-size: 18px;
+}
+
+.previous-price-total strong {
+  color: #6B4226;
+  font-size: 22px;
+}
+
+.previous-not-found {
+  max-width: 550px;
+  margin: 80px auto;
+  padding: 45px 25px;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.previous-not-found p {
+  margin-bottom: 25px;
+  color: #806e60;
+  line-height: 1.6;
+}
+
+.previous-back-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: #6B4226;
+  color: #fff;
+  border-radius: 7px;
+  text-decoration: none;
+}
+
+@media (max-width: 650px) {
+  .previous-booking-page {
+    padding: 30px 5%;
+  }
+
+  .previous-booking-header h1 {
+    font-size: 28px;
+  }
+
+  .previous-booking-card {
+    grid-template-columns: 1fr;
+  }
+
+  .previous-hotel-image,
+  .previous-hotel-image img {
+    height: 210px;
+    min-height: 210px;
+  }
+
+  .previous-hotel-info {
+    padding: 22px;
+  }
+
+  .previous-details-section,
+  .previous-price-section {
+    padding: 20px;
+  }
+
+  .previous-details-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

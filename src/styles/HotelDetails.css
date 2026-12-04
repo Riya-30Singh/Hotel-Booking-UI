@@ -1,0 +1,253 @@
+
+/* HOTEL DETAILS PAGE */
+
+.hotel-details-page {
+  min-height: 100vh;
+  padding: 45px 7%;
+  background: #F7F1E8;
+  color: #3E2C23;
+}
+
+.hotel-details-container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+/* BACK BUTTON */
+
+.hotel-details-back {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #6B4226;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.hotel-details-back:hover {
+  color: #A8754F;
+}
+
+/* HOTEL CARD */
+
+.hotel-details-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(62, 44, 35, 0.09);
+}
+
+/* HOTEL IMAGE */
+
+.hotel-details-image {
+  min-height: 550px;
+  overflow: hidden;
+}
+
+.hotel-details-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 550px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.hotel-details-image img:hover {
+  transform: scale(1.04);
+}
+
+/* HOTEL CONTENT */
+
+.hotel-details-content {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hotel-details-label {
+  color: #8B5E3C;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.hotel-details-content h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  color: #3E2C23;
+}
+
+.hotel-details-location {
+  color: #806e60;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.hotel-details-rating {
+  display: inline-block;
+  width: fit-content;
+  padding: 8px 13px;
+  margin-bottom: 15px;
+  color: #8B5E3C;
+  background: #F7F1E8;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.hotel-details-type {
+  color: #6B4226;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hotel-details-content h3 {
+  margin: 15px 0 10px;
+  font-size: 19px;
+  color: #3E2C23;
+}
+
+.hotel-details-content > p:not(.hotel-details-location):not(.hotel-details-type) {
+  color: #806e60;
+  line-height: 1.7;
+}
+
+/* AMENITIES */
+
+.hotel-details-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0 25px;
+}
+
+.hotel-details-amenities span {
+  padding: 9px 13px;
+  color: #6B4226;
+  background: #F7F1E8;
+  border: 1px solid #E8DCCB;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* PRICE AND BOOKING BUTTON */
+
+.hotel-details-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #eee4da;
+}
+
+.hotel-details-price strong {
+  color: #6B4226;
+  font-size: 27px;
+}
+
+.hotel-details-price span {
+  color: #806e60;
+  font-size: 13px;
+}
+
+.hotel-details-book-btn {
+  display: inline-block;
+  padding: 13px 20px;
+  color: #fff;
+  background: #6B4226;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.hotel-details-book-btn:hover {
+  background: #8B5E3C;
+}
+
+/* HOTEL NOT FOUND */
+
+.hotel-details-not-found {
+  max-width: 550px;
+  margin: 80px auto;
+  padding: 45px 25px;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(62, 44, 35, 0.08);
+}
+
+.hotel-details-not-found p {
+  margin: 15px 0 25px;
+  color: #806e60;
+}
+
+.hotel-details-not-found a {
+  display: inline-block;
+  padding: 12px 20px;
+  color: #fff;
+  background: #6B4226;
+  border-radius: 7px;
+  text-decoration: none;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hotel-details-page {
+    padding: 35px 5%;
+  }
+
+  .hotel-details-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hotel-details-image,
+  .hotel-details-image img {
+    min-height: 350px;
+    height: 350px;
+  }
+
+  .hotel-details-content {
+    padding: 30px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hotel-details-page {
+    padding: 25px 5%;
+  }
+
+  .hotel-details-image,
+  .hotel-details-image img {
+    min-height: 230px;
+    height: 230px;
+  }
+
+  .hotel-details-content {
+    padding: 22px;
+  }
+
+  .hotel-details-content h1 {
+    font-size: 25px;
+  }
+
+  .hotel-details-price {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hotel-details-book-btn {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}

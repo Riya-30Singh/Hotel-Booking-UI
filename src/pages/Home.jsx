@@ -1,48 +1,19 @@
 
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { hotels } from "../data/hotels";
 import "../styles/home.css";
-
-const hotels = [
-  {
-    id: 1,
-    name: "Stayora",
-    location: "Jaipur, Rajasthan",
-    price: "₹5,499",
-    rating: "4.9",
-    category: "LUXURY COLLECTION",
-    image: "images/img1.png",
-  },
-  {
-    id: 2,
-    name: "SeaShore Retreat",
-    location: "Kerala , India",
-    price: "₹4,299",
-    rating: "4.8",
-    category: "BEACH COLLECTION",
-    image: "images/img4.png",
-  },
-  {
-    id: 3,
-    name: "The Urban Retreat",
-    location: "Mumbai, Maharashtra",
-    price: "₹3,799",
-    rating: "4.7",
-    category: "CITY COLLECTION",
-    image: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=900",
-  },
-];
 
 const destinations = [
   {
     name: "Kerala",
     description: "God's Own Country",
-    image: "images/kerala.png",
+    image: "/images/kerala.png",
   },
   {
-    name: "udaipur",
+    name: "Udaipur",
     description: "The City of Lakes",
-    image: "images/udaipur.png",
+    image: "/images/udaipur.png",
   },
   {
     name: "Manali",
@@ -63,6 +34,8 @@ function Home() {
     guests: "2",
   });
 
+  const [error, setError] = useState("");
+
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -75,17 +48,48 @@ function Home() {
         ? { checkout: "" }
         : {}),
     }));
+
+    setError("");
   };
 
   const handleSearch = (e) => {
     e.preventDefault();
 
+    if (!search.destination.trim()) {
+      setError("Please enter your destination.");
+      return;
+    }
+
+    if (!search.checkin || !search.checkout) {
+      setError("Please select both check-in and check-out dates.");
+      return;
+    }
+
+    if (search.checkin < today) {
+      setError("Check-in date cannot be in the past.");
+      return;
+    }
+
+    if (search.checkout <= search.checkin) {
+      setError("Check-out date must be after check-in date.");
+      return;
+    }
+
     const params = new URLSearchParams(search);
+
     navigate(`/hotels?${params.toString()}`);
   };
 
+  const formatPrice = (price) =>
+    new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0,
+    }).format(Number(price));
+
   return (
     <main className="home-page">
+
       {/* HERO SECTION */}
       <section className="home-hero" id="home">
         <div className="hero-overlay"></div>
@@ -115,13 +119,17 @@ function Home() {
       {/* BOOKING SEARCH */}
       <section className="booking-section" id="booking">
         <div className="booking-heading">
-          <span className="home-eyebrow">PLAN YOUR NEXT ESCAPE</span>
+          <span className="home-eyebrow">
+            PLAN YOUR NEXT ESCAPE
+          </span>
+
           <h2>Find Your Perfect Stay</h2>
         </div>
 
         <form className="booking-search" onSubmit={handleSearch}>
           <div className="booking-field">
             <label htmlFor="destination">Destination</label>
+
             <input
               id="destination"
               type="text"
@@ -129,11 +137,13 @@ function Home() {
               placeholder="Where are you going?"
               value={search.destination}
               onChange={handleChange}
+              required
             />
           </div>
 
           <div className="booking-field">
             <label htmlFor="checkin">Check-in</label>
+
             <input
               id="checkin"
               type="date"
@@ -141,11 +151,13 @@ function Home() {
               min={today}
               value={search.checkin}
               onChange={handleChange}
+              required
             />
           </div>
 
           <div className="booking-field">
             <label htmlFor="checkout">Check-out</label>
+
             <input
               id="checkout"
               type="date"
@@ -153,11 +165,13 @@ function Home() {
               min={search.checkin || today}
               value={search.checkout}
               onChange={handleChange}
+              required
             />
           </div>
 
           <div className="booking-field">
             <label htmlFor="guests">Guests</label>
+
             <select
               id="guests"
               name="guests"
@@ -177,15 +191,27 @@ function Home() {
             SEARCH STAYS
           </button>
         </form>
+
+        {error && (
+          <p role="alert" className="search-error">
+            {error}
+          </p>
+        )}
       </section>
 
       {/* FEATURED HOTELS */}
       <section className="featured-section" id="stays">
         <div className="section-heading">
           <div>
-            <span className="home-eyebrow">HANDPICKED FOR YOU</span>
+            <span className="home-eyebrow">
+              HANDPICKED FOR YOU
+            </span>
+
             <h2>Explore Our Stays</h2>
-            <p>Beautiful spaces for every kind of journey.</p>
+
+            <p>
+              Beautiful spaces for every kind of journey.
+            </p>
           </div>
 
           <Link to="/hotels" className="view-all-btn">
@@ -194,12 +220,17 @@ function Home() {
         </div>
 
         <div className="featured-grid">
-          {hotels.map((hotel) => (
+          {hotels.slice(0, 3).map((hotel) => (
             <article className="featured-card" key={hotel.id}>
               <div className="featured-image">
-                <img src={hotel.image} alt={hotel.name} loading="lazy" />
+                <img
+                  src={hotel.image}
+                  alt={hotel.name}
+                  loading="lazy"
+                />
+
                 <span className="featured-category">
-                  {hotel.category}
+                  {hotel.type || "FEATURED STAY"}
                 </span>
               </div>
 
@@ -210,6 +241,7 @@ function Home() {
 
                 <div className="featured-title-row">
                   <h3>{hotel.name}</h3>
+
                   <span className="featured-rating">
                     ★ {hotel.rating}
                   </span>
@@ -217,7 +249,7 @@ function Home() {
 
                 <div className="featured-bottom">
                   <p>
-                    {hotel.price}
+                    {formatPrice(hotel.price)}
                     <span> / night</span>
                   </p>
 
@@ -231,13 +263,19 @@ function Home() {
         </div>
       </section>
 
-      {/* DESTINATIONS */}
+      {/* POPULAR DESTINATIONS */}
       <section className="destinations-section" id="destinations">
         <div className="section-heading centered-heading">
           <div>
-            <span className="home-eyebrow">INSPIRATION FOR YOUR NEXT TRIP</span>
+            <span className="home-eyebrow">
+              INSPIRATION FOR YOUR NEXT TRIP
+            </span>
+
             <h2>Popular Destinations</h2>
-            <p>Explore places that make every journey special.</p>
+
+            <p>
+              Explore places that make every journey special.
+            </p>
           </div>
         </div>
 
@@ -248,10 +286,17 @@ function Home() {
               className="destination-card"
               key={place.name}
             >
-              <img src={place.image} alt={place.name} loading="lazy" />
+              <img
+                src={place.image}
+                alt={place.name}
+                loading="lazy"
+              />
+
               <div className="destination-overlay">
                 <h3>{place.name}</h3>
+
                 <p>{place.description}</p>
+
                 <span>EXPLORE STAYS →</span>
               </div>
             </Link>
@@ -270,8 +315,14 @@ function Home() {
         </div>
 
         <div className="about-content">
-          <span className="home-eyebrow">THE GRIHA EXPERIENCE</span>
-          <h2>More Than a Stay, It's a Feeling of Home.</h2>
+          <span className="home-eyebrow">
+            THE GRIHA EXPERIENCE
+          </span>
+
+          <h2>
+            More Than a Stay, It's a Feeling of Home.
+          </h2>
+
           <p>
             At GRIHA, we believe every journey deserves a place
             that feels welcoming. Discover carefully selected
@@ -290,31 +341,43 @@ function Home() {
         <div className="benefit-item">
           <span>✧</span>
           <h3>Handpicked Stays</h3>
-          <p>Thoughtfully selected places for memorable journeys.</p>
+          <p>
+            Thoughtfully selected places for memorable journeys.
+          </p>
         </div>
 
         <div className="benefit-item">
           <span>♡</span>
           <h3>Comfort First</h3>
-          <p>Spaces designed to make you feel at home.</p>
+          <p>
+            Spaces designed to make you feel at home.
+          </p>
         </div>
 
         <div className="benefit-item">
           <span>✦</span>
           <h3>Easy Booking</h3>
-          <p>A simple way to discover and plan your next stay.</p>
+          <p>
+            A simple way to discover and plan your next stay.
+          </p>
         </div>
       </section>
 
       {/* FINAL CTA */}
       <section className="home-cta" id="contact">
         <span>YOUR NEXT CHAPTER STARTS HERE</span>
+
         <h2>Ready to Find Your Place?</h2>
-        <p>Let GRIHA make your next journey feel like home.</p>
+
+        <p>
+          Let GRIHA make your next journey feel like home.
+        </p>
+
         <Link to="/hotels" className="cta-btn">
           EXPLORE OUR COLLECTION →
         </Link>
       </section>
+
     </main>
   );
 }
