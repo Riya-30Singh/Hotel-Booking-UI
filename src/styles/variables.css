@@ -1,0 +1,24 @@
+﻿:root {
+/* GRIHA Brand Colors */
+--espresso: #3E2C23;
+--shadow: #6B5547;
+--oat: #A99583;
+--ivory: #E8DCCB;
+--veil: #F7F1E8;
+
+/* Fonts */
+--font-heading: "Cormorant Garamond", Georgia, serif;
+--font-body: "Poppins", Arial, sans-serif;
+
+/* Common Styling */
+--radius: 12px;
+--shadow-soft: 0 10px 30px rgba(62, 44, 35, 0.12);
+
+/* Spacing */
+--space-1: 8px;
+--space-2: 16px;
+--space-3: 24px;
+--space-4: 32px;
+--space-5: 48px;
+--space-6: 64px;
+}

@@ -1,0 +1,241 @@
+
+/* NAVBAR */
+
+.navbar {
+  width: 100%;
+  min-height: 105px;
+  padding: 15px 5%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1000;
+  border-bottom: 1px solid #E8DCCB;
+  box-shadow: 0 3px 12px rgba(62, 44, 35, 0.06);
+  box-sizing: border-box;
+}
+/* HOTEL BRAND - CENTRE */
+
+.navbar-brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #3E2C23;
+}
+
+.hotel-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.brand-text {
+  text-align: center;
+}
+
+.brand-text h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  margin: 0;
+  color: #5A4030;
+}
+
+.brand-text p {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #8B5E3C;
+  margin: 3px 0 0;
+}
+
+/* MENU BUTTON */
+
+.navbar-menu-wrapper {
+  position: relative;
+}
+
+.menu-toggle {
+  width: 43px;
+  height: 43px;
+  background: #F7F1E8;
+  border: 1px solid #D8C9B9;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.menu-toggle:hover {
+  background: #E8DCCB;
+}
+
+.menu-toggle span {
+  width: 20px;
+  height: 2px;
+  background: #5A4030;
+  border-radius: 2px;
+  transition: 0.2s ease;
+}
+
+/* DROPDOWN MENU */
+
+.navbar-dropdown {
+  position: absolute;
+  top: 55px;
+  left: 0;
+  width: 210px;
+  background: #fff;
+  border: 1px solid #E8DCCB;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(62, 44, 35, 0.13);
+  display: none;
+  flex-direction: column;
+  padding: 8px 0;
+}
+
+.navbar-dropdown.show {
+  display: flex;
+}
+
+.navbar-dropdown a {
+  display: block;
+  padding: 13px 18px;
+  color: #5A4030;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navbar-dropdown a:hover {
+  background: #F7F1E8;
+  color: #8B5E3C;
+}
+
+/* LOGIN BUTTON */
+
+.navbar-login {
+  margin-left: auto;
+}
+
+.login-btn {
+  display: inline-block;
+  padding: 11px 24px;
+  background: #8B5E3C;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: background 0.2s ease;
+}
+
+.login-btn:hover {
+  background: #3E2C23;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .navbar {
+    min-height: 90px;
+    padding: 12px 4%;
+  }
+
+  .hotel-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand-text h1 {
+    font-size: 27px;
+  }
+
+  .brand-text p {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .login-btn {
+    padding: 10px 17px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .navbar {
+    min-height: 82px;
+    padding: 10px 14px;
+  }
+
+  .brand-link {
+    gap: 6px;
+  }
+
+  .hotel-logo {
+    width: 37px;
+    height: 37px;
+  }
+
+  .brand-text h1 {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .brand-text p {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-dropdown {
+    width: 190px;
+    top: 48px;
+  }
+
+  .login-btn {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 350px) {
+  .navbar {
+    padding: 10px 8px;
+  }
+
+  .hotel-logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-text h1 {
+    font-size: 19px;
+  }
+
+  .brand-text p {
+    font-size: 6px;
+  }
+
+  .login-btn {
+    padding: 8px 9px;
+  }
+}
